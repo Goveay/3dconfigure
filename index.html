@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tayamed - Tekerlekli Sandalye 3D Yapılandırıcı. Kendi sandalyenizi özelleştirin." />
+  <title>Tayamed | 3D Tekerlekli Sandalye Yapılandırıcı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <img src="/tayamedlogo.png" alt="Tayamed Logo" class="loading-brand-logo" />
+      <p class="loading-tagline">3D Yapılandırıcı Yükleniyor...</p>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <p class="loading-percent" id="loading-percent">0%</p>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="app">
+    <!-- Top Header -->
+    <header id="header">
+      <div class="header-left">
+        <img src="/tayamedlogo.png" alt="Tayamed Logo" class="header-logo-img" />
+        <span class="header-divider"></span>
+        <span class="header-subtitle">3D Yapılandırıcı</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-reset" class="header-btn" title="Sıfırla">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Sıfırla</span>
+        </button>
+        <button id="btn-screenshot" class="header-btn" title="Ekran Görüntüsü">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h2M19 9h2M9 3v2M9 19v2M15 3v2M15 19v2"/></svg>
+          <span>Kaydet</span>
+        </button>
+        <button id="btn-autorotate" class="header-btn active" title="Otomatik Döndür">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>360°</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D Viewport -->
+    <div id="canvas-container">
+      <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- Configuration Sidebar -->
+    <aside id="sidebar">
+      <!-- Tab Navigation -->
+      <nav id="sidebar-tabs">
+        <button class="tab-btn active" data-tab="colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+          <span>Renkler</span>
+        </button>
+        <button class="tab-btn" data-tab="text">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>Yazı</span>
+        </button>
+        <button class="tab-btn" data-tab="wheels">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          <span>Tekerlekler</span>
+        </button>
+        <button class="tab-btn" data-tab="summary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          <span>Özet</span>
+        </button>
+      </nav>
+
+      <!-- Tab Contents -->
+      <div class="tab-contents">
+        <!-- Colors Tab -->
+        <div class="tab-content active" id="tab-colors">
+          <h3 class="tab-title">Renk Seçenekleri</h3>
+
+          <div class="config-group">
+            <label class="config-label">Çerçeve Rengi</label>
+            <div class="color-grid" id="frame-colors">
+              <button class="color-swatch active" data-color="#2C2C2C" style="background:#2C2C2C" title="Mat Siyah"></button>
+              <button class="color-swatch" data-color="#C0C0C0" style="background:#C0C0C0" title="Gümüş"></button>
+              <button class="color-swatch" data-color="#3D93A3" style="background:#3D93A3" title="Tayamed Teal"></button>
+              <button class="color-swatch" data-color="#1B4D7A" style="background:#1B4D7A" title="Koyu Mavi"></button>
+              <button class="color-swatch" data-color="#8B1A1A" style="background:#8B1A1A" title="Bordo"></button>
+              <button class="color-swatch" data-color="#D4A843" style="background:#D4A843" title="Altın"></button>
+              <button class="color-swatch" data-color="#2D5A3D" style="background:#2D5A3D" title="Orman Yeşili"></button>
+              <button class="color-swatch" data-color="#F5F5F5" style="background:#F5F5F5; border:1px solid #ddd" title="Beyaz"></button>
+            </div>
+            <div class="custom-color-row">
+              <input type="color" id="frame-custom-color" value="#3D93A3" />
+              <span>Özel Renk</span>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Oturma & Sırtlık Rengi</label>
+            <div class="color-grid" id="seat-colors">
+              <button class="color-swatch active" data-color="#1A1A1A" style="background:#1A1A1A" title="Siyah"></button>
+              <button class="color-swatch" data-color="#3D93A3" style="background:#3D93A3" title="Tayamed Teal"></button>
+              <button class="color-swatch" data-color="#1B4D7A" style="background:#1B4D7A" title="Koyu Mavi"></button>
+              <button class="color-swatch" data-color="#6F6F6E" style="background:#6F6F6E" title="Gri"></button>
+              <button class="color-swatch" data-color="#8B1A1A" style="background:#8B1A1A" title="Bordo"></button>
+              <button class="color-swatch" data-color="#2D2D2D" style="background:#2D2D2D" title="Antrasit"></button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Malzeme Tipi</label>
+            <div class="material-options" id="material-type">
+              <button class="material-btn active" data-material="matte">Mat</button>
+              <button class="material-btn" data-material="metallic">Metalik</button>
+              <button class="material-btn" data-material="glossy">Parlak</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Tab -->
+        <div class="tab-content" id="tab-text">
+          <h3 class="tab-title">Kişiselleştirme</h3>
+
+          <div class="config-group">
+            <label class="config-label">İsim / Yazı</label>
+            <input type="text" id="custom-text-input" class="config-input" placeholder="İsminizi yazın..." maxlength="20" />
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Yazı Tipi</label>
+            <div class="font-options" id="font-select">
+              <button class="font-btn active" data-font="Inter" style="font-family:Inter">Inter</button>
+              <button class="font-btn" data-font="Georgia" style="font-family:Georgia">Georgia</button>
+              <button class="font-btn" data-font="Courier New" style="font-family:'Courier New'">Courier</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Yazı Rengi</label>
+            <div class="color-grid" id="text-colors">
+              <button class="color-swatch active" data-color="#FFFFFF" style="background:#FFFFFF; border:1px solid #ddd" title="Beyaz"></button>
+              <button class="color-swatch" data-color="#3D93A3" style="background:#3D93A3" title="Teal"></button>
+              <button class="color-swatch" data-color="#D4A843" style="background:#D4A843" title="Altın"></button>
+              <button class="color-swatch" data-color="#1A1A1A" style="background:#1A1A1A" title="Siyah"></button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Yazı Boyutu</label>
+            <input type="range" id="text-size" class="config-slider" min="12" max="48" value="24" />
+            <div class="slider-labels">
+              <span>Küçük</span><span>Büyük</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wheels Tab -->
+        <div class="tab-content" id="tab-wheels">
+          <h3 class="tab-title">Tekerlek Ayarları</h3>
+
+          <div class="config-group">
+            <label class="config-label">Tekerlek Boyutu</label>
+            <div class="wheel-size-options" id="wheel-size">
+              <button class="wheel-size-btn" data-size="small">
+                <div class="wheel-icon small"></div>
+                <span>Küçük</span>
+                <span class="wheel-dim">22"</span>
+              </button>
+              <button class="wheel-size-btn active" data-size="medium">
+                <div class="wheel-icon medium"></div>
+                <span>Orta</span>
+                <span class="wheel-dim">24"</span>
+              </button>
+              <button class="wheel-size-btn" data-size="large">
+                <div class="wheel-icon large"></div>
+                <span>Büyük</span>
+                <span class="wheel-dim">26"</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Tekerlek Tipi</label>
+            <div class="wheel-type-options" id="wheel-type">
+              <button class="wheel-type-btn active" data-type="standard">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                <span>Standart</span>
+              </button>
+              <button class="wheel-type-btn" data-type="sport">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="5" y1="17" x2="9.5" y2="13.5"/><line x1="19" y1="17" x2="14.5" y2="13.5"/></svg>
+                <span>Spor</span>
+              </button>
+              <button class="wheel-type-btn" data-type="offroad">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <span>Off-Road</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Jant Rengi</label>
+            <div class="color-grid" id="rim-colors">
+              <button class="color-swatch active" data-color="#C0C0C0" style="background:#C0C0C0" title="Gümüş"></button>
+              <button class="color-swatch" data-color="#2C2C2C" style="background:#2C2C2C" title="Siyah"></button>
+              <button class="color-swatch" data-color="#D4A843" style="background:#D4A843" title="Altın"></button>
+              <button class="color-swatch" data-color="#3D93A3" style="background:#3D93A3" title="Teal"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Tab -->
+        <div class="tab-content" id="tab-summary">
+          <h3 class="tab-title">Yapılandırma Özeti</h3>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <span class="summary-label">Çerçeve Rengi</span>
+              <span class="summary-value" id="sum-frame">
+                <span class="summary-dot" style="background:#2C2C2C"></span>
+                Mat Siyah
+              </span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Oturma Rengi</span>
+              <span class="summary-value" id="sum-seat">
+                <span class="summary-dot" style="background:#1A1A1A"></span>
+                Siyah
+              </span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Malzeme</span>
+              <span class="summary-value" id="sum-material">Mat</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Tekerlek Boyutu</span>
+              <span class="summary-value" id="sum-wheel-size">24" (Orta)</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Tekerlek Tipi</span>
+              <span class="summary-value" id="sum-wheel-type">Standart</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Jant Rengi</span>
+              <span class="summary-value" id="sum-rim">
+                <span class="summary-dot" style="background:#C0C0C0"></span>
+                Gümüş
+              </span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Kişiselleştirme</span>
+              <span class="summary-value" id="sum-text">—</span>
+            </div>
+          </div>
+
+          <button id="btn-request-quote" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="2 7 12 13 22 7"/></svg>
+            Teklif İste
+          </button>
+
+          <p class="summary-note">* Bu bir demo yapılandırıcıdır. Gerçek fiyatlar için bizimle iletişime geçin.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Part info tooltip -->
+    <div id="part-tooltip" class="hidden">
+      <span id="tooltip-text"></span>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
